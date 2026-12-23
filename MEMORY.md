@@ -116,6 +116,10 @@ hooks/validator/`_base`/handoff from system-developer.
 
 ## Version History
 
+### 1.4.0 — 2026-12-23 Claude Code 2.1.357 and corpflow 4.2.1
+
+Minimum Claude Code 2.1.357, enforced by `engines`. `CORPFLOW.md` gains the required `tests_executed`, body anchors, tree hash, denied reads and `model` overrides, and the raise-only sweep class. A backgrounded call is a handle, not a result. **Why a MINOR**: the enforced minimum changes who can load the plugin.
+
 ### 1.3.0 — 2026-07-29 Single-framework rules scoped to their framework
 
 Audit for one defect class: **a rule true for one framework or toolchain, stated as

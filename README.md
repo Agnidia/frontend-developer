@@ -6,8 +6,8 @@ Claude Code plugin for **web front-end** development — React/Next.js, Vue/Nuxt
 
 | Field | Value |
 |-------|-------|
-| **Version** | 1.3.0 |
-| **claude-code min version** | 2.1.169 |
+| **Version** | 1.4.0 |
+| **claude-code min version** | 2.1.357 |
 
 ## Installation
 

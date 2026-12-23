@@ -29,7 +29,8 @@ You MUST follow these rules exactly. Violating any of them is a failure.
 5. **On failure, classify before routing.** Parse the first error from the log, classify it as install / build / test, then route ONLY to the matching framework specialist with the excerpt — never the whole log, never a second agent "just in case."
 6. **Tool-missing never hard-fails.** If the package manager binary is absent, print the install hint, fall back to the next eligible manager, and continue. Report what was skipped.
 7. **Commands route, they do not orchestrate.** This command names which `frontend-developer:*` agent owns each failing layer so Claude routes the work; it does not call `Task` itself.
-8. **Never enter plan mode.** This command IS the procedure — execute it.
+8. **A handle is not a result.** A long build or test call can move to the background and return a task ID with partial or empty output. Wait for its completion notice before you start the next phase, and never count or report from the partial output.
+9. **Never enter plan mode.** This command IS the procedure — execute it.
 
 ## Usage
 
@@ -187,7 +188,7 @@ If the detected manager's binary is missing, print the hint, fall back to the ne
 | Install | ✅ / ❌ / ⏭ skipped | {manager, or skip reason} |
 | Type-check (tsc) | ✅ / ❌ / ⏭ | {0 errors, or first TS error} |
 | Build | ✅ / ❌ / ⏭ | {prod/dev, warnings count} |
-| Test | ✅ / ❌ / ⏭ | {N passed, M failed, or "--no-test"} |
+| Test | ✅ / ❌ / ⏭ | {N passed, M failed — "{the runner's tally line, verbatim}", or "--no-test"} |
 
 **Result:** PASS / FAIL ({failing stage})
 

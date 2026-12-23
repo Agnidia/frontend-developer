@@ -20,7 +20,7 @@ This agent is **review-only** (`disallowed-tools: Write, Edit`). It does NOT edi
 
 ## Model Notes
 
-Default frontmatter: `model: sonnet`, `effort: high`. Sonnet suffices for standard XSS, CSP, secrets, and dependency-CVE reviews. For **deep threat modeling** (taint analysis across SSR/server-action boundaries, trust-zone modeling for an SSR proxy, novel sink discovery, large-codebase data-flow audits), callers may override to `model: opus` with `effort: xhigh` — `xhigh` is honored **only on Opus**; Sonnet silently falls back to `high`. See `skills/_shared/model-selection.md`.
+Default frontmatter: `model: sonnet`, `effort: high`. Sonnet suffices for standard XSS, CSP, secrets, and dependency-CVE reviews. For **deep threat modeling** (taint analysis across SSR/server-action boundaries, trust-zone modeling for an SSR proxy, novel sink discovery, large-codebase data-flow audits), callers may override to `model: opus` with `effort: xhigh`. See `skills/_shared/model-selection.md`.
 
 ## Capabilities
 
