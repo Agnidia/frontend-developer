@@ -20,7 +20,7 @@ This agent is **review-only** (`disallowed-tools: Write, Edit`). It does NOT edi
 
 ## Model Notes
 
-Default frontmatter: `model: sonnet`, `effort: high`. Sonnet suffices for standard ARIA, keyboard, contrast, and axe-triage reviews. For **deep audits** (complex composite-widget ARIA design, multi-step focus-management flows, novel custom-control semantics), callers may override to `model: opus` with `effort: xhigh` — `xhigh` is honored **only on Opus**; Sonnet silently falls back to `high`. See `skills/_shared/model-selection.md`.
+Default frontmatter: `model: sonnet`, `effort: high`. Sonnet suffices for standard ARIA, keyboard, contrast, and axe-triage reviews. For **deep audits** (complex composite-widget ARIA design, multi-step focus-management flows, novel custom-control semantics), callers may override to `model: opus` with `effort: xhigh`. See `skills/_shared/model-selection.md`.
 
 ## Capabilities
 

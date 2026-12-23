@@ -16,16 +16,19 @@ table in sync with it.
 | Model | Relative Cost | Use For |
 |-------|---------------|---------|
 | **haiku** | 1x (baseline) | Mechanical remediation, dependency operations, formatting, component scaffolds |
-| **sonnet** | ~10x haiku | Framework/language implementation, review, test generation, routing |
-| **opus** | ~50x haiku | Rendering-strategy/architecture selection, the deepest a11y/perf/security analysis |
+| **sonnet** | ~20x haiku | Framework/language implementation, review, test generation, routing |
+| **opus** | ~40x haiku | Rendering-strategy/architecture selection, the deepest a11y/perf/security analysis |
+
+A haiku prompt over 100K tokens costs 5x its base rate, so a haiku agent with a
+large context loses most of its price advantage.
 
 ## Effort Levels
 
-`low` ○, `medium` ◐, `high` ●, `xhigh` ⬣.
+`low` ○, `medium` ◐, `high` ●, `xhigh` ⬣, `max` ⬛.
 
-- `xhigh` is honored **only on Opus** — Sonnet/Haiku silently fall back to
-  `high`, so raising effort without raising the model is a no-op. To get `xhigh`
-  reasoning you must raise **both** `model: opus` **and** `effort: xhigh`.
+- The aliases resolve to Opus 5.6, Sonnet 5.6 and Haiku 5.5. All three accept `low`
+  through `max`, so every `effort:` in the table is live, the haiku ones included.
+  An organization or provider can hold an alias back; read the live value from `/model`.
 - Reserve `xhigh` for the hardest long-chain reasoning: rendering-architecture
   trade-offs (CSR/SSR/SSG/ISR, micro-frontend boundaries), a WCAG audit of a
   complex composite widget, root-causing an INP/LCP regression across the bundle
@@ -52,6 +55,10 @@ table in sync with it.
 
 ## Applying an Override
 
+**Standalone only.** Under an orchestrating plugin pass no `model`: each agent runs
+on its frontmatter tier, and the orchestrator can deny a call that asks for a higher
+one.
+
 Pass `model`/`effort` on the Task() call (per-invocation, does not edit
 frontmatter). Callers of the three review-only auditors and the framework agents
 may raise to `opus` + `xhigh` when the work spans the whole render path, a deep
@@ -72,7 +79,7 @@ Task({ subagent_type: "frontend-developer:fe-accessibility-auditor",
 ```
 
 Only override when complexity warrants it — the sonnet/high default covers the
-overwhelming majority of front-end work, and `xhigh` on sonnet is a silent no-op.
+overwhelming majority of front-end work.
 All three review-only agents keep their `disallowed-tools: Write, Edit`
 restriction regardless of model: fixes route to `frontend-developer:fe-code-fixer`.
 

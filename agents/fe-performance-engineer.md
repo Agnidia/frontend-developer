@@ -20,7 +20,7 @@ This agent is **review-only** (`disallowed-tools: Write, Edit`). It does NOT edi
 
 ## Model Notes
 
-Default frontmatter: `model: sonnet`, `effort: high`. Sonnet is sufficient for routine Lighthouse review, render-cost analysis, and bundle reporting. For **deep trace analysis** (large flame charts, hard-to-reproduce INP regressions spanning event handler + layout + paint, hydration-storm root cause), callers may override to `model: opus` with `effort: xhigh` — `xhigh` is honored **only on Opus**; Sonnet silently falls back to `high`. See `skills/_shared/model-selection.md`.
+Default frontmatter: `model: sonnet`, `effort: high`. Sonnet is sufficient for routine Lighthouse review, render-cost analysis, and bundle reporting. For **deep trace analysis** (large flame charts, hard-to-reproduce INP regressions spanning event handler + layout + paint, hydration-storm root cause), callers may override to `model: opus` with `effort: xhigh`. See `skills/_shared/model-selection.md`.
 
 ## Code-First Diagnosis Loop
 

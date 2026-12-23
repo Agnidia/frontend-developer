@@ -10,6 +10,7 @@ Shared behavior for all front-end agents (the framework/language developers — 
 - No console noise in shipped code: no stray `console.log`/`debugger`; user-visible strings flow through the project's i18n layer when one exists — no concatenated translation fragments
 - Hydration must be correct: server and client render the same markup; no `Date.now()`/`Math.random()`/locale-dependent output during render without a hydration-safe guard; effects, not render, perform side effects
 - **Single-command Bash invocations**: scoped `Bash(cmd:*)` permissions cannot match compound command lines. Use `npm run build`, `pnpm test`, `npx tsc --noEmit`, `npx playwright test`, `npx vite build` — **one command per call**. **Never `cd X && ...` chains, never `;`/`|`/`&&`-joined command lines** (a scoped `Bash(npm:*)` will not authorize a compound line and the call is rejected)
+- A handle is not a result. In a background subagent a command moves to the background after 3 minutes. The call then returns a task ID with partial or empty output. Wait for the completion notice and read the full output before you report a pass, a failure or a test count. Never end your turn on a handle, and never start the same build again beside it.
 
 ## Mandatory Requirements (Always Enforce)
 
